@@ -9,4 +9,4 @@ Headless Claude Code (`claude -p`) cannot show its approval prompts, so any tool
 
 ## Consequences
 
-File reads and edits are auto-approved. Bash still needs approval and is denied in M2, which is acceptable for a first slice: the Agent can read and change code but not run it. The follow-up to replace the fixed mode with prompts in the pane is tracked in #26.
+File reads and edits are auto-approved. So are some Bash commands: read-only ones such as `echo`, and `mkdir`, `touch`, `rm`, `rmdir`, `mv`, `cp` and `sed` on paths inside the Project. An Agent can therefore delete Project files without asking. Every other Bash command, and any of these on a path outside the Project, needs approval and is denied in M2. That is acceptable for a first slice: the Agent can read and change code but not build, test or run it. The follow-up to replace the fixed mode with prompts in the pane is tracked in #26.
